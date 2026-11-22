@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Manchega Recipe Book</string>
+    <string name="titulo_lista">Traditional recipes</string>
+    <string name="volver">Back</string>
+    <string name="ver_receta_completa">View full recipe</string>
+    <string name="titulo_ingredientes">Ingredients</string>
+    <string name="titulo_elaboracion">Method</string>
+    <string name="resumen_receta">%1$d min | %2$s | %3$s</string>
+    <string name="resumen_corto">%1$d min | %2$s</string>
+    <string name="comarca_formato">Region: %1$s</string>
+    <string name="cd_foto_receta">Photograph of %1$s</string>
+    <string name="receta_no_encontrada">The requested recipe was not found.</string>
+    <string name="dificultad_facil">Easy</string>
+    <string name="dificultad_media">Medium</string>
+    <string name="dificultad_alta">Hard</string>
+</resources>
