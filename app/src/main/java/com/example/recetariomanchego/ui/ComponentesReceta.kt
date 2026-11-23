@@ -22,10 +22,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -177,6 +180,7 @@ fun TarjetaReceta(
     expandida: Boolean,
     onAlternar: () -> Unit,
     onVerFicha: () -> Unit,
+    onAlternarFavorito: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // Animación 1: el color de la tarjeta reacciona al estado "expandida",
@@ -225,6 +229,10 @@ fun TarjetaReceta(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                BotonFavorito(
+                    esFavorito = receta.favorito,
+                    onAlternarFavorito = onAlternarFavorito
+                )
             }
         }
 
@@ -251,6 +259,35 @@ fun TarjetaReceta(
     }
 }
 
+@Composable
+fun BotonFavorito(
+    esFavorito: Boolean,
+    onAlternarFavorito: () -> Unit,
+    modifier: Modifier = Modifier
+){
+    val colorCorazon by animateColorAsState(
+        targetValue = if(esFavorito){
+            MaterialTheme.colorScheme.primary
+        }else{
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        label = "colorFavorito"
+    )
+
+    IconButton(onClick = onAlternarFavorito, modifier = modifier) {
+        Icon(
+            imageVector = if(esFavorito){
+                Icons.Default.Favorite
+            }else{
+                Icons.Default.FavoriteBorder
+            },
+            contentDescription = stringResource(
+                if(esFavorito) R.string.quitar_favorita else R.string.poner_favorita
+            ),
+            tint = colorCorazon
+        )
+    }
+}
 
 @Preview(showBackground = true, name = "Claro")
 // // (4) Definir de forma autónoma un preview en modo oscuro y otro en idioma Inglés
@@ -271,7 +308,8 @@ private fun TarjetaRecetaPreview() {
             receta = recetasIniciales().first(),
             expandida = true,
             onAlternar = {},
-            onVerFicha = {}
+            onVerFicha = {},
+            onAlternarFavorito = {}
         )
     }
 }

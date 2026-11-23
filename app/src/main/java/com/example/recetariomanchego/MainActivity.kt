@@ -19,6 +19,7 @@ import com.example.recetariomanchego.ui.FichaRecetaScreen
 import com.example.recetariomanchego.ui.ListaRecetasScreen
 import com.example.recetariomanchego.ui.RecetasViewModel
 import com.example.recetariomanchego.ui.theme.RecetarioManchegoTheme
+
 sealed class Screen(val route: String) {
     data object Lista : Screen("lista")
     data object Ficha : Screen("ficha/{id}") {
@@ -54,7 +55,8 @@ fun AppNavigation(
             if (receta != null) {
                 FichaRecetaScreen(
                     receta = receta,
-                    onVolver = { navController.popBackStack() }
+                    onVolver = { navController.popBackStack() },
+                    onAlternarFavorito = { viewModel.alternarFavorito(receta.id) }
                 )
             } else {
                 Text(

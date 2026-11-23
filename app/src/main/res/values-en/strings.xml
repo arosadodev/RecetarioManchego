@@ -13,4 +13,6 @@
     <string name="dificultad_facil">Easy</string>
     <string name="dificultad_media">Medium</string>
     <string name="dificultad_alta">Hard</string>
+    <string name="poner_favorita">Marcar como favorita</string>
+    <string name="quitar_favorita">Quitar de favoritas</string>
 </resources>

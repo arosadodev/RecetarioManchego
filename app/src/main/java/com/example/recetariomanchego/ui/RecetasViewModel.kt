@@ -6,6 +6,7 @@ import com.example.recetariomanchego.data.recetasIniciales
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class RecetasViewModel : ViewModel() {
     // Estado privado mutable / estado público inmutable (patrón visto en P5)
@@ -20,5 +21,9 @@ class RecetasViewModel : ViewModel() {
     }
     fun recetaConId(id: Int): Receta? {
         return _recetas.value.firstOrNull { it.id == id }
+    }
+
+    fun alternarFavorito(id: Int) {
+        _recetas.update { lista -> lista.map { if(it.id == id) it.copy(favorito = !it.favorito) else it} }
     }
 }

@@ -16,5 +16,6 @@ data class Receta(
     val comarca: String,
     val ingredientes: List<String>,
     val pasos: List<String>,
+    val favorito: Boolean = false,
     @param:DrawableRes val imagenId: Int,
 )
