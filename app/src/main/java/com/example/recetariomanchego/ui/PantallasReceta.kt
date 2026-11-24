@@ -1,4 +1,5 @@
 package com.example.recetariomanchego.ui
+
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -41,22 +50,78 @@ fun ListaRecetasScreen(
 ) {
     val recetas by viewModel.recetas.collectAsStateWithLifecycle()
     val expandidaId by viewModel.expandidaId.collectAsStateWithLifecycle()
+
+    // Estado local de la pantalla: rememberSaveable conserva el texto al girar
+    // el dispositivo, pero se reinicia al salir de este destino de navegación.
+    var consulta by rememberSaveable { mutableStateOf("") }
+
+    // Filtrado derivado en la vista: no modifica la lista completa del ViewModel
+    val recetasFiltradas = if (consulta.isBlank()) {
+        recetas
+    } else {
+        recetas.filter { it.nombre.contains(consulta, ignoreCase = true) }
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.titulo_lista)) }) }
     ) { padding ->
-        LazyColumn(
-            modifier = modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(padding)
         ) {
-            items(items = recetas, key = { it.id }) { receta ->
-                TarjetaReceta(
-                    receta = receta,
-                    expandida = expandidaId == receta.id,
-                    onAlternar = { viewModel.alternarExpandida(receta.id) },
-                    onVerFicha = { onVerFicha(receta.id) },
-                    onAlternarFavorito = { viewModel.alternarFavorito(receta.id) }
-                )
+            OutlinedTextField(
+                value = consulta,
+                onValueChange = { consulta = it },
+                label = { Text(stringResource(R.string.buscar_receta)) },
+                singleLine = true,
+                trailingIcon = {
+                    if (consulta.isNotEmpty()) {
+                        IconButton(onClick = { consulta = "" }) {
+                            Icon(
+                                imageVector = Icons.Default.Clear,
+                                contentDescription = stringResource(R.string.limpiar_busqueda)
+                            )
+                        }
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+
+            if (recetasFiltradas.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.sin_resultados),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(items = recetasFiltradas, key = { it.id }) { receta ->
+                        TarjetaReceta(
+                            receta = receta,
+                            expandida = expandidaId == receta.id,
+                            onAlternar = { viewModel.alternarExpandida(receta.id) },
+                            onVerFicha = { onVerFicha(receta.id) },
+                            onAlternarFavorito = { viewModel.alternarFavorito(receta.id) }
+                        )
+                    }
+                }
             }
         }
     }

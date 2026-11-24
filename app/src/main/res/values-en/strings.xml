@@ -15,4 +15,7 @@
     <string name="dificultad_alta">Hard</string>
     <string name="poner_favorita">Marcar como favorita</string>
     <string name="quitar_favorita">Quitar de favoritas</string>
+    <string name="buscar_receta">Search recipe</string>
+    <string name="limpiar_busqueda">Clear search</string>
+    <string name="sin_resultados">No recipes found matching that name.</string>
 </resources>
