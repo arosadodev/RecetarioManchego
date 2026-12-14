@@ -87,16 +87,7 @@ fun BloqueIngredientes(
     ingredientes: List<String>,
     modifier: Modifier = Modifier
 ) {
-    // // (1) hacer de forma autónoma como la imagen
-    // =========================================================================
-    // [CÓDIGO AÑADIDO - NO ESTABA EN EL PDF ORIGINAL]
-    // Qué se ha hecho: Se ha implementado la lista vertical de ingredientes
-    // con el título traducible R.string.titulo_ingredientes y una fila (Row) por
-    // cada ingrediente con el icono Icons.Default.Check (importado arriba en el PDF)
-    // y el nombre del ingrediente.
-    // Por qué: El PDF original dejaba el cuerpo vacío para completarlo fijándose
-    // en la captura de pantalla de la página 15 y usando los imports ya incluidos.
-    // =========================================================================
+    // (1) hacer de forma autónoma como la imagen
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp)
