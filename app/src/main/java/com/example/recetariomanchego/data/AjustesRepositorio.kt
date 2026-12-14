@@ -17,6 +17,7 @@ class AjustesRepositorio(private val dataStore: DataStore<Preferences>) {
         val MODO_TEMA = stringPreferencesKey("modo_tema")
         val COLORES_DINAMICOS = booleanPreferencesKey("colores_dinamicos")
         val ORDEN = stringPreferencesKey("orden")
+        val DIFICULTAD = stringPreferencesKey("dificultad")
         val porDefecto = Ajustes()
     }
 
@@ -31,7 +32,8 @@ class AjustesRepositorio(private val dataStore: DataStore<Preferences>) {
                 coloresDinamicos = preferencias[COLORES_DINAMICOS]
                     ?: porDefecto.coloresDinamicos,
                 orden = CriterioOrden.entries.firstOrNull { it.name == preferencias[ORDEN] }
-                    ?: porDefecto.orden
+                    ?: porDefecto.orden,
+                dificultad = Dificultad.entries.firstOrNull { it.name == preferencias[DIFICULTAD] }
             )
         }
 
@@ -45,5 +47,14 @@ class AjustesRepositorio(private val dataStore: DataStore<Preferences>) {
 
     suspend fun guardarOrden(orden: CriterioOrden) {
         dataStore.edit { it[ORDEN] = orden.name }
+    }
+
+    suspend fun guardarDificultad(dificultad: Dificultad?) {
+        dataStore.edit { preferencias ->
+            preferencias.remove(DIFICULTAD)
+            if (dificultad != null) {
+                preferencias[DIFICULTAD] = dificultad.name
+            }
+        }
     }
 }
