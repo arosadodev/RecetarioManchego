@@ -11,11 +11,23 @@
     <string name="cd_foto_receta">Photograph of %1$s</string>
     <string name="receta_no_encontrada">The requested recipe was not found.</string>
     <string name="dificultad_facil">Easy</string>
-    <string name="dificultad_media">Medium</string>
     <string name="dificultad_alta">Hard</string>
     <string name="poner_favorita">Marcar como favorita</string>
     <string name="quitar_favorita">Quitar de favoritas</string>
     <string name="buscar_receta">Search recipe</string>
     <string name="limpiar_busqueda">Clear search</string>
     <string name="sin_resultados">No recipes found matching that name.</string>
+    <string name="titulo_ajustes">Settings</string>
+    <string name="cd_abrir_ajustes">Open settings</string>
+    <string name="ajuste_tema">Theme</string>
+    <string name="tema_sistema">Same as system</string>
+    <string name="tema_claro">Light</string>
+    <string name="tema_oscuro">Dark</string>
+    <string name="ajuste_colores_dinamicos">Dynamic colors</string>
+    <string name="colores_dinamicos_ayuda">Uses wallpaper colors. Available on Android 12 or higher</string>
+    <string name="ajuste_orden">Recipe order</string>
+    <string name="orden_nombre">By name</string>
+    <string name="orden_tiempo">By preparation time</string>
+    <string name="filtro_todas">All</string>
+    <string name="dificultad_media">Medium</string>
 </resources>

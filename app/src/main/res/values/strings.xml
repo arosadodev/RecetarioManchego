@@ -11,11 +11,23 @@
     <string name="cd_foto_receta">Fotografía de %1$s</string>
     <string name="receta_no_encontrada">No se ha encontrado la receta solicitada.</string>
     <string name="dificultad_facil">Fácil</string>
-    <string name="dificultad_media">Media</string>
     <string name="dificultad_alta">Alta</string>
     <string name="poner_favorita">Marcar como favorita</string>
     <string name="quitar_favorita">Quitar de favoritas</string>
     <string name="buscar_receta">Buscar receta</string>
     <string name="limpiar_busqueda">Limpiar búsqueda</string>
     <string name="sin_resultados">No se encontraron recetas con ese nombre.</string>
+    <string name="titulo_ajustes">Ajustes</string>
+    <string name="cd_abrir_ajustes">Abrir ajustes</string>
+    <string name="ajuste_tema">Tema</string>
+    <string name="tema_sistema">Igual que el sistema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="ajuste_colores_dinamicos">Colores dinámicos</string>
+    <string name="colores_dinamicos_ayuda">Usa los colores del fondo de pantalla. Disponible en Android 12 o superior</string>
+    <string name="ajuste_orden">Orden de las recetas</string>
+    <string name="orden_nombre">Por nombre</string>
+    <string name="orden_tiempo">Por tiempo de preparación</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="dificultad_media">Media</string>
 </resources>
